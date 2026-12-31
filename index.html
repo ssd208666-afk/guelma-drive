@@ -1,17 +1,75 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Guelma Drive — Prototype</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#101820">
+  <title>GUELMA DRIVE 1.0</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+  </script>
 </head>
 <body>
-<div id="hud">
-  <div class="brand">GUELMA <b>DRIVE</b><small>نسخة تجريبية أولى</small></div>
-  <div class="stats"><span id="speed">0</span><small>كم/س</small></div>
-  <div class="help">W / ↑ تسارع　 S / ↓ فرامل　 A D / ← → توجيه　 Space فرامل يد　 R إعادة</div>
-</div>
-<div id="notice">استكشف المدينة التجريبية — هذه ليست خريطة ڨالمة الحقيقية بعد.</div>
-<div id="loading">جارٍ تحميل عالم القيادة...</div>
-<script type="module" src="game.js"></script>
-</body></html>
+  <div id="boot" class="boot">
+    <div class="brand">GUELMA <span>DRIVE</span></div>
+    <div class="boot-sub">OPEN CITY DRIVING EXPERIENCE</div>
+    <div class="loader"><i></i></div>
+    <p id="boot-msg">جاري تجهيز المدينة...</p>
+  </div>
+
+  <canvas id="game"></canvas>
+
+  <header class="topbar">
+    <div class="brand small">GUELMA <span>DRIVE</span></div>
+    <div class="location"><b class="live-dot"></b> ڨالمة · الجزائر</div>
+    <button id="pause" class="icon-btn" aria-label="إيقاف مؤقت">Ⅱ</button>
+  </header>
+
+  <section class="hud">
+    <div class="speed-card">
+      <div class="speed-line"><strong id="speed">0</strong><span>KM/H</span></div>
+      <div class="gear" id="gear">D</div>
+      <div class="speed-track"><i id="speedbar"></i></div>
+    </div>
+    <div class="mini-card">
+      <span>الوضع</span><b id="mode-label">تجوال حر</b>
+      <span class="sub" id="distance">المسافة 0 م</span>
+    </div>
+  </section>
+
+  <div class="toast" id="toast">ابدأ القيادة!</div>
+
+  <nav class="actions">
+    <button id="camera" class="action-btn"><b>◉</b><span>الكاميرا</span></button>
+    <button id="lights" class="action-btn"><b>☼</b><span>الأضواء</span></button>
+    <button id="weather" class="action-btn"><b>◐</b><span>الوقت</span></button>
+    <button id="reset" class="action-btn"><b>↻</b><span>إعادة</span></button>
+  </nav>
+
+  <div class="mobile-controls" id="mobile-controls">
+    <div class="steer">
+      <button data-control="left" aria-label="يسار">◀</button>
+      <button data-control="right" aria-label="يمين">▶</button>
+    </div>
+    <div class="pedals">
+      <button class="brake" data-control="brake">فرامل</button>
+      <button class="reverse" data-control="reverse">R</button>
+      <button class="gas" data-control="gas">▲</button>
+    </div>
+  </div>
+
+  <div class="pause-screen hidden" id="pause-screen">
+    <div class="pause-panel">
+      <div class="brand">GUELMA <span>DRIVE</span></div>
+      <h2>اللعبة متوقفة</h2>
+      <p>تجوال حر · نسخة تجريبية قابلة للعب دون اتصال بالسيرفر</p>
+      <button id="resume" class="primary">مواصلة القيادة</button>
+      <div class="key-help">W / ↑ تسارع · S / ↓ رجوع · A D / ← → توجيه · Space فرامل · R إعادة</div>
+    </div>
+  </div>
+
+  <div class="error hidden" id="error"></div>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>
